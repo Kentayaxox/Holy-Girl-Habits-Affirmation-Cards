@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Girl Habits Affirmation Cards 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0V4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FCE4EC; /* Light pink background */
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0.1) 100%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0.1) 100%);
+            background-size: 40px 40px; /* Adjust size for desired quilt effect */
+            background-color: #FF69B4; /* Hot pink base for quilted effect */
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+            color: #4A148C; /* Dark purple for text */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: flex-start; /* Align content to top */
+            align-items: center;
+            padding: 20px;
+        }
+
+        .header-section {
+            background: linear-gradient(to right, #E91E63, #FF4081); /* Hot pink gradient */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-wrapper {
+            perspective: 1000px;
+            width: 90%;
+            max-width: 400px; /* Smaller max-width for multiple cards */
+            height: 300px; /* Adjust height for multiple cards */
+            margin: 20px auto; /* Center individual cards with spacing */
+        }
+
+        .affirmation-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 3px solid #E91E63;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer; /* Indicate it's clickable */
+        }
+
+        .affirmation-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 20px;
+            backface-visibility: hidden;
+            box-sizing: border-box;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: rgba(255, 240, 245, 0.98); /* Lighter pink for back */
+            border: 3px solid #AD1457;
+        }
+
+        .text-regal {
+            font-family: 'Playfair Display', serif;
+            color: #880E4F; /* Deep berry for regal text */
+        }
+
+        .text-polished {
+            font-family: 'Lora', serif;
+            color: #4A148C; /* Dark purple for polished text */
+        }
+
+        .holy-girl-icon {
+            color: #E91E63; /* Hot pink for icons */
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.7); /* Pink glow */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .card-wrapper {
+                height: 280px;
+                max-width: 350px;
+            }
+            .affirmation-card {
+                padding: 15px;
+            }
+            .text-regal {
+                font-size: 1.8rem;
+            }
+            .text-polished {
+                font-size: 1rem;
+            }
+            .holy-girl-icon {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .card-wrapper {
+                height: 250px;
+                max-width: 300px;
+            }
+            .text-regal {
+                font-size: 1.5rem;
+            }
+            .text-polished {
+                font-size: 0.9rem;
+            }
+            .holy-girl-icon {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <h1 class="text-4xl md:text-5xl font-bold text-regal mb-8 text-center drop-shadow-lg">
+        Holy Girl Habits Affirmation Cards 💖
+    </h1>
+
+    <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl w-full">
+        <!-- Cards will be dynamically inserted here by JavaScript -->
+    </div>
+
+    <script>
+        const affirmations = [
+            {
+                affirmation: "I glow differently because I pray intentionally.",
+                habit: "Morning gratitude + devotion before phone time."
+            },
+            {
+                affirmation: "I am the sparkle in God’s strategy.",
+                habit: "Speaking life into every room I enter."
+            },
+            {
+                affirmation: "I don't chase. I attract what aligns with Heaven.",
+                habit: "Rest over hustle, discernment over desperation."
+            },
+            {
+                affirmation: "My schedule is sacred — not stressful.",
+                habit: "Blocking time for rest, worship, and joy."
+            },
+            {
+                affirmation: "I’m not just pretty — I’m positioned.",
+                habit: "Affirming truth daily and walking in purpose."
+            },
+            {
+                affirmation: "God’s Word is my wellness routine.",
+                habit: "Scripture before skincare."
+            },
+            {
+                affirmation: "Obedience is my glow-up.",
+                habit: "Choosing what God wants, even when it’s quiet."
+            },
+            {
+                affirmation: "I am soft, not silent. Sweet, not weak.",
+                habit: "Guarding my tone, guarding my heart."
+            },
+            {
+                affirmation: "I am God's favorite — even when I don’t feel flawless.",
+                habit: "Gentle self-talk and forgiveness on hard days."
+            },
+            {
+                affirmation: "My confidence is Christ-coded.",
+                habit: "Anchoring my worth in who He says I am."
+            },
+            {
+                affirmation: "Stillness is strength. My peace is powerful.",
+                habit: "Practicing holy pauses + deep prayer."
+            },
+            {
+                affirmation: "My anointing is louder than any opinion.",
+                habit: "Releasing the need to prove or explain."
+            },
+            {
+                affirmation: "I carry Heaven’s elegance and Earth’s assignment.",
+                habit: "Dressing with dignity, serving with joy."
+            },
+            {
+                affirmation: "I am led by the Spirit, not swayed by the scroll.",
+                habit: "Limiting social media when it clouds my calling."
+            },
+            {
+                affirmation: "I am proof that holiness is still hot.",
+                habit: "Choosing purity, modesty, and power — without apology."
+            }
+        ];
+
+        const cardsContainer = document.getElementById('cardsContainer');
+
+        // Function to create a single affirmation card
+        function createAffirmationCard(affirmationData) {
+            const cardWrapper = document.createElement('div');
+            cardWrapper.className = 'card-wrapper';
+
+            const affirmationCard = document.createElement('div');
+            affirmationCard.className = 'affirmation-card';
+
+            const cardFront = document.createElement('div');
+            cardFront.className = 'card-front';
+            cardFront.innerHTML = `
+                <i class="fas fa-gem holy-girl-icon"></i>
+                <p class="text-2xl md:text-3xl font-bold text-regal mb-2">
+                    ${affirmationData.affirmation}
+                </p>
+            `;
+
+            const cardBack = document.createElement('div');
+            cardBack.className = 'card-back';
+            cardBack.innerHTML = `
+                <i class="fas fa-star holy-girl-icon"></i>
+                <p class="text-xl md:text-2xl font-semibold text-polished">
+                    Holy Girl Habit: ${affirmationData.habit}
+                </p>
+            `;
+
+            affirmationCard.appendChild(cardFront);
+            affirmationCard.appendChild(cardBack);
+            cardWrapper.appendChild(affirmationCard);
+
+            // Add click event listener to flip the card
+            affirmationCard.addEventListener('click', () => {
+                affirmationCard.classList.toggle('flipped');
+            });
+
+            return cardWrapper;
+        }
+
+        // Populate the container with all affirmation cards
+        affirmations.forEach(affirmation => {
+            const card = createAffirmationCard(affirmation);
+            cardsContainer.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
